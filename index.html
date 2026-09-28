@@ -1,17 +1,172 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>Dasara Labs</title>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dasara Labs</title>
+  <meta name="description" content="We elevate the user experience at music concerts, sports, and other large format gatherings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --muted: #6b6b6b;
+      --line: #e6e6e6;
+      --teal: #2ec1bb;
+      --bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Archivo", system-ui, sans-serif;
+      font-stretch: 115%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 32px 0 0;
+    }
+
+    .logo {
+      display: block;
+      width: 220px;
+      /* the logo PNG has ~9% whitespace on the left; pull it flush with the text */
+      margin-left: -20px;
+    }
+
+    .manifesto {
+      padding: 14vh 0 16vh;
+    }
+
+    .manifesto p {
+      font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .manifesto p + p {
+      margin-top: 0.6em;
+      color: var(--teal);
+    }
+
+    .label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+      padding-bottom: 120px;
+    }
+
+    .tile {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tile .thumb {
+      aspect-ratio: 1200 / 630;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #111;
+    }
+
+    .tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .tile:hover img { transform: scale(1.03); }
+
+    .tile h3 {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .tile h3 span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .tile:hover h3 span { color: var(--teal); }
+
+    .tile p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      header { padding-top: 32px; }
+      .logo { width: 160px; margin-left: -14px; }
+      .manifesto { padding: 10vh 0 12vh; }
+    }
+  </style>
 </head>
 
 <body>
-    <div class="container">
-        <div class="logo" style="text-align: center;">
-            <img src="logo-dasara.png" alt="Dasara Labs" style="margin: 0 auto; max-width: 792px; width: 100%;">
-        </div>
-    </div>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="logo-dasara-labs.png" alt="Dasara Labs" />
+    </header>
+
+    <section class="manifesto">
+      <p>We elevate the user experience at music concerts, sports, and other large format gatherings.</p>
+      <p>We build products that audiences can use to connect more deeply with the main stage.</p>
+    </section>
+
+    <section>
+      <h2 class="label">Current projects</h2>
+      <div class="projects">
+        <a class="tile" href="https://frontrowsound.app" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="images/frontrow-thumb.jpg" alt="FrontRow — Every Row is a Front Row" loading="lazy" />
+          </div>
+          <h3>FrontRow <span>frontrowsound.app ↗</span></h3>
+          <p>The final measure of refinement for live concert audio.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer>© 2026 Dasara Labs</footer>
+  </div>
 </body>
 
 </html>
